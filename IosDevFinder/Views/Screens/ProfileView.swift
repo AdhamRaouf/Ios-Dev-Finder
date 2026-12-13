@@ -20,7 +20,7 @@ struct ProfileView: View {
     @State private var isPickerPresented = false
     @State private var isPreviewPresented = false
     @Namespace private var avatarNamespace
-    
+    @FocusState private var focusedField: ProfileField?
     
     var body: some View {
         VStack(spacing: 15) {
@@ -62,13 +62,16 @@ struct ProfileView: View {
                         
                         TextField("Frist Name", text: $firstName)
                             .ProfileNameStyle()
+                            .focused($focusedField, equals: .firstName)
                         
                         TextField("Last Name", text: $lastName)
                             .ProfileNameStyle()
+                            .focused($focusedField, equals: .lastName)
                         
-                         TextField("Company Name", text: $companyName)
+                        TextField("Company Name", text: $companyName)
                             .lineLimit(2)
                             .minimumScaleFactor(0.75)
+                            .focused($focusedField, equals: .company)
           
                     }
                     .padding(.leading)
@@ -82,6 +85,7 @@ struct ProfileView: View {
             
             
             TextEditor(text: $bio)
+                .focused($focusedField, equals: .bio)
                 .frame(height: 100)
                 .overlay(RoundedRectangle(cornerRadius: 8)
                     .stroke(Color.secondary, lineWidth: 1.5))
@@ -90,13 +94,21 @@ struct ProfileView: View {
             Spacer()
             
             Button {
-                
+                focusedField = nil
             } label: {
                 DDGButton(title: "Create Profile")
                 
             }
             
         }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Done") { focusedField = nil }
+            }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { focusedField = nil }
         .padding(.top, 5)
         .navigationTitle("Profile")
         .photosPicker(isPresented: $isPickerPresented,
@@ -120,7 +132,27 @@ struct ProfileView: View {
             await loadPhoto()
         }
         
+        
     }
+    
+    
+    
+    
+    
+    private func isValidProfile() -> Bool {
+        guard !firstName.isEmpty,
+              !lastName.isEmpty,
+              !companyName.isEmpty,
+              !bio.isEmpty,
+              avatar != PlaceholderImage.avatar,
+              bio.count <= 100 else { return false }
+        
+        return true
+    }
+
+    
+    
+    
     
     private func dismissPreview() {
             withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
@@ -238,5 +270,8 @@ struct BioHeaderView: View {
 }
 
 
+enum ProfileField: Hashable {
+    case firstName, lastName, company, bio
+}
 
 
