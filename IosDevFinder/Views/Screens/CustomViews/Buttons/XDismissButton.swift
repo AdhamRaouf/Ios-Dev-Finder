@@ -1,9 +1,10 @@
-//
-//  XDismissButton.swift
-//  DubDubGrub
-//
-//  Created by Sean Allen on 9/30/25.
-//
+    //
+    //  XDismissButton.swift
+    //  IosDevFinder
+    //
+    //  Created by Adham Raouf on 08/12/2026.
+    //
+
 
 import SwiftUI
 

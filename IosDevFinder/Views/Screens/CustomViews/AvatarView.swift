@@ -10,11 +10,11 @@ import SwiftUI
 struct AvatarView: View {
     var width: CGFloat
     var height: CGFloat
-
+    var image: UIImage
     var body: some View {
-        Image(.defaultAvatar)
+        Image(uiImage: image)
             .resizable()
-            .scaledToFit()
+            .scaledToFill()
             .frame(width: width, height: height)
             .clipShape(Circle())
     }
@@ -23,5 +23,5 @@ struct AvatarView: View {
 
 
 #Preview {
-    AvatarView(width: 90, height: 90)
+    AvatarView(width: 90, height: 90, image: PlaceholderImage.avatar)
 }

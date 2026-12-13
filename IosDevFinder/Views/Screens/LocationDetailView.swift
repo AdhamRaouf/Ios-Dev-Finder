@@ -6,21 +6,24 @@
     //
 
 import SwiftUI
-internal import System
+
 
 struct LocationDetailView: View {
     
     let columns = [GridItem(.flexible()),GridItem(.flexible()),GridItem(.flexible())]
-    
+    var location: DDGLocation
+
     var body: some View {
         VStack(spacing: 16) {
             
-            
-            BannerImageView(image: .defaultBannerAsset)
-            
+            if CloudKitManager.useMockData {
+                MocBannerImageView(image: location.StringBannerAsset)
+            } else {
+                BannerImageView(image: location.bannerImage)
+            }
             
             HStack {
-                Label("123 Main Street", systemImage: "mappin.and.ellipse")
+                Label(location.address, systemImage: "mappin.and.ellipse")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Spacer()
@@ -28,15 +31,10 @@ struct LocationDetailView: View {
             .padding(.horizontal)
             
             
-            Text("Tis is a test description. Tis is a test description. Tis is a test description. Tis is a test description. Tis is a test description. Tis is a test description.")
+            Text(location.description)
                 .lineLimit(3)
                 .minimumScaleFactor(0.75)
                 .padding(.horizontal)
-            
-            
-            
-            
-            
             
             ZStack {
                 Capsule()
@@ -44,72 +42,50 @@ struct LocationDetailView: View {
                     .foregroundStyle(Color(.secondarySystemBackground))
                 
                 
-                
-                
-//                HStack(spacing: 30) {
                 LazyHGrid(rows: [GridItem(.flexible())], spacing: 35) {
                     
                     Button {
-                        
                     } label: {
                         LcocationActionButton(color: .brandPrimary, imageName: "location.fill")
                     }
                     
-                    
-                    
-                    Link(destination: URL(filePath: "https://www.apple.com")!, label: {
+                    Link(destination: URL(string: location.websiteURL)!, label: {
                         LcocationActionButton(color: .brandPrimary, imageName: "network")
-                        
                     })
                     
-                    
-                    
                     Button {
-                        
                     } label: {
                         LcocationActionButton(color: .brandPrimary, imageName: "phone.fill")
                     }
                     
-                    
                     Button {
-                        
                     } label: {
                         LcocationActionButton(color: .brandPrimary, imageName: "person.fill.checkmark")
                     }
                 }
-                
-                
             }
             .padding(.horizontal)
-            
-            
             
             Text("Who's Here?")
                 .bold()
                 .font(.title2)
             
             ScrollView {
-                
                 LazyVGrid(columns: columns) {
                     ForEach(0..<20) { item in
-                        FirstNameAvatarView(firstName: "Adham")
-                        
+                        FirstNameAvatarView(firstName: "Adham", image: PlaceholderImage.avatar)
                     }
-
-                    
                 }
             }
-            
         }
-        .navigationTitle("Location Name")
+        .navigationTitle(location.name)
         .navigationBarTitleDisplayMode(.inline)
-        
     }
 }
 
 #Preview {
     NavigationView{
-        LocationDetailView()
+        LocationDetailView(location: DDGLocation(record: MocData.location))
     }
 }
 
@@ -140,10 +116,10 @@ struct LcocationActionButton: View {
 struct FirstNameAvatarView: View {
     
     var firstName: String
-    
+    var image: UIImage
     var body: some View {
         VStack {
-            AvatarView(size: 64)
+            AvatarView(width: 64, height: 64, image: image)
             Text(firstName)
                 .bold()
                 .lineLimit(1)
@@ -156,11 +132,12 @@ struct FirstNameAvatarView: View {
 
 
 
-struct BannerImageView: View {
+struct MocBannerImageView: View {
     
-    var image: ImageResource
+    var image: String
     
     var body: some View {
+        
         Image(image)
             .resizable()
             .scaledToFill()
@@ -170,4 +147,16 @@ struct BannerImageView: View {
 }
 
 
-
+struct BannerImageView: View {
+    
+    var image: UIImage
+    
+    var body: some View {
+        
+        Image(uiImage: image)
+            .resizable()
+            .scaledToFill()
+            .frame(height: 120)
+        
+    }
+}

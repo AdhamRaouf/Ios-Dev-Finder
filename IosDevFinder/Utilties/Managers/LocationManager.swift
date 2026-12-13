@@ -6,3 +6,10 @@
 //
 
 import Foundation
+import Combine
+import MapKit
+
+
+final class LocationManager: ObservableObject {
+    @Published var locations: [DDGLocation] = []
+}

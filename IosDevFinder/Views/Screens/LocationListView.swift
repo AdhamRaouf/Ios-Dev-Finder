@@ -8,17 +8,26 @@
 import SwiftUI
 
 struct LocationListView: View {
+    
+    
+    @EnvironmentObject private var locationManager: LocationManager
+    @State private var isLoading = false
+    
+    
     var body: some View {
         NavigationStack {
             List {
-                ForEach(0..<20) { item in
-                    NavigationLink(destination: LocationDetailView()) {
-                        LocationCell()
+                ForEach(locationManager.locations, id: \.id) { location in
+                    NavigationLink(destination: LocationDetailView(location: location)) {
+                        LocationCell(location: location)
                     }
                 }
             }
             .navigationTitle("Grub Spot")
-            .scrollIndicators(ScrollIndicatorVisibility.hidden)
+            .scrollIndicators(.hidden)
+            .overlay {
+                if isLoading { LoadingView() }
+            }
         }
     }
 }
@@ -27,4 +36,5 @@ struct LocationListView: View {
 
 #Preview {
     LocationListView()
+        .environmentObject(LocationManager())
 }

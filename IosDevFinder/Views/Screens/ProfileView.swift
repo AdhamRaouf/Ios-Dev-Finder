@@ -6,28 +6,58 @@
     //
 
 import SwiftUI
+import PhotosUI
+
 
 struct ProfileView: View {
     
-    @State private var firstName: String    = "Adham"
-    @State private var lastName: String     = "Raouf"
-    @State private var companyName: String  = "BusinessMan & IOS Developer."
-    @State private var bio: String          = ""
+    @State private var firstName    : String    = "Adham"
+    @State private var lastName     : String    = "Raouf"
+    @State private var companyName  : String    = "IOS Developer."
+    @State private var bio          : String    = ""
+    @State private var avatar       : UIImage   = PlaceholderImage.avatar
+    @State private var selectedPhoto: PhotosPickerItem?
+    @State private var isPickerPresented = false
+    @State private var isPreviewPresented = false
+    @Namespace private var avatarNamespace
     
     
     var body: some View {
         VStack(spacing: 15) {
             ZStack {
-                
+    
                 NameBackgroundView()
-                
+    
                 HStack {
-                    ZStack{
-                        AvatarView(size: 84)
-                            .padding(.leading, 12)
+                    ZStack {
+                        if isPreviewPresented {
+                                // Keeps the layout stable while the avatar "leaves" its spot
+                            Color.clear
+                                .frame(width: 84, height: 84)
+                                .padding(.leading, 12)
+                        } else {
+                            AvatarView(width: 84, height: 84, image: avatar)
+                                .matchedGeometryEffect(id: "avatar", in: avatarNamespace)
+                                .padding(.leading, 12)
+                        }
+                        
                         EditImageView()
+                            .opacity(isPreviewPresented ? 0 : 1)
                     }
-                    
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        isPickerPresented = true
+                    }
+                    .onLongPressGesture(minimumDuration: 0.3) {
+                        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                        withAnimation(.spring(response: 0.5, dampingFraction: 0.6)) {
+                            isPreviewPresented = true
+                        }
+                    }
+                    .accessibilityLabel("Profile photo")
+                    .accessibilityHint("tap to change the photo. tap and hold to preview.")
+                    .accessibilityAddTraits(.isButton)
+                 
                     VStack(alignment: .leading) {
                         
                         TextField("Frist Name", text: $firstName)
@@ -69,7 +99,46 @@ struct ProfileView: View {
         }
         .padding(.top, 5)
         .navigationTitle("Profile")
+        .photosPicker(isPresented: $isPickerPresented,
+                      selection: $selectedPhoto,
+                      matching: .images)
+        .overlay {
+            ZStack {
+                if isPreviewPresented {
+                    Color.black.opacity(0.5)
+                        .ignoresSafeArea()
+                        .onTapGesture { dismissPreview() }
+                        .transition(.opacity)
+                    
+                    AvatarPreviewView(image: avatar,
+                                      namespace: avatarNamespace) { dismissPreview() }
+                }
+            }
+        }
+
+        .task(id: selectedPhoto) {
+            await loadPhoto()
+        }
         
+    }
+    
+    private func dismissPreview() {
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
+            isPreviewPresented = false
+        }
+    }
+    
+    
+    private func loadPhoto() async {
+        guard let selectedPhoto else { return }
+        do {
+            if let data = try await selectedPhoto.loadTransferable(type: Data.self),
+               let uiImage = UIImage(data: data) {
+                avatar = uiImage
+            }
+        } catch {
+            print("📷 Failed to load photo:", error)
+        }
     }
 }
 
@@ -82,7 +151,32 @@ struct ProfileView: View {
 
 
 
-
+struct AvatarPreviewView: View {
+    let image: UIImage
+    let namespace: Namespace.ID
+    let onClose: () -> Void
+    
+    var body: some View {
+        Image(uiImage: image)
+            .resizable()
+            .scaledToFit()
+            .frame(maxWidth: 320, maxHeight: 420)
+            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .matchedGeometryEffect(id: "avatar", in: namespace)
+            .overlay(alignment: .topTrailing) {
+                Button(action: onClose) {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.title2)
+                        .symbolRenderingMode(.palette)
+                        .foregroundStyle(.white, .black.opacity(0.5))
+                        .padding(10)
+                }
+            }
+            .shadow(color: .black.opacity(0.3), radius: 20, y: 10)
+            .padding(.horizontal, 24)
+            .onTapGesture { onClose() }
+    }
+}
 struct NameBackgroundView: View {
     var body: some View {
         Color(.secondarySystemBackground)

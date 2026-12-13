@@ -1,18 +1,80 @@
-//
-//  OnboardView.swift
-//  IosDevFinder
-//
-//  Created by Adham Raouf on 08/12/2026.
-//
+    //
+    //  OnboardView.swift
+    //  IosDevFinder
+    //
+    //  Created by Adham Raouf on 08/12/2026.
+    //
 
 import SwiftUI
 
 struct OnboardView: View {
+        //            @Environment(\.dismiss) var dismiss
+    @Binding var isShowingOnboardView: Bool
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack {
+            VStack {
+                HStack {
+                    Spacer()
+                    Button {
+                        isShowingOnboardView = false
+                    } label: {
+                        XDismissButton()
+                    }
+                    .padding()
+                }
+                Spacer()
+                
+                LogoView(frameWidth: 250)
+                    .padding(.bottom)
+                
+                VStack(alignment: .leading, spacing: 32) {
+                    OnboardInfoView(imageName: "building.2.crop.circle",
+                                    title: "Restaurant Locations",
+                                    description: "Find places to dine around the convention center")
+                    
+                    OnboardInfoView(imageName: "checkmark.circle",
+                                    title: "Check In",
+                                    description: "Let other iOS Devs know where you are")
+                    
+                    OnboardInfoView(imageName: "person.2.circle",
+                                    title: "Find Friends",
+                                    description: "See where other iOS Devs are and join the party")
+                }
+                .padding(.horizontal, 40)
+                Spacer()
+            }
+        }
     }
 }
 
 #Preview {
-    OnboardView()
+    OnboardView(isShowingOnboardView: .constant(true))
+}
+
+
+fileprivate struct OnboardInfoView: View {
+    
+    var imageName: String
+    var title: String
+    var description: String
+    
+    var body: some View {
+        HStack(spacing: 26) {
+            Image(systemName: imageName )
+                .resizable()
+                .frame(width: 60, height: 60)
+                .foregroundStyle(.brandPrimary)
+            
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .foregroundStyle(.primary)
+                    .bold()
+                Text(description)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.75)
+            }
+        }
+    }
 }

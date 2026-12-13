@@ -11,8 +11,104 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "IosDevFinder", "target-membership": [ "IosDevFinder" ] },
     {
+      "kind": "group",
+      "path": "IosDevFinder",
+      "children": [
+        { "path": "Info.plist" },
+        {
+          "kind": "group",
+          "path": "Utilties",
+          "children": [
+            {
+              "kind": "group",
+              "path": "Managers",
+              "children": [
+                { "path": "CloudKitManager.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                { "path": "LocationManager.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+              ],
+            }, {
+              "kind": "group",
+              "path": "Extensions",
+              "children": [
+                { "path": "Color+Ext.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                { "path": "View+Ext.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                { "path": "CKRecord+Ext.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                { "path": "CKAsset+Ext.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+              ],
+            },
+            { "path": "Constants.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+            { "path": "AlertItem.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Model",
+          "children": [
+            { "path": "DDGLocation.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+            { "path": "DDGProfile.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+            { "path": "MocData.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+          ],
+        }, {
+          "kind": "group",
+          "path": "Views",
+          "children": [
+            { "path": "CustomModifiers.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+            {
+              "kind": "group",
+              "path": "Screens",
+              "children": [
+                { "path": "OnboardView.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                { "path": "AppTabView.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                {
+                  "kind": "group",
+                  "path": "LocationMapView",
+                  "children": [
+                    { "path": "LocationMapView.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                    { "path": "LocationMapViewModel.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                    { "path": "UserLocationManager.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                    { "path": "IOS17+MapHandeling.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                    { "path": "IOS16-MapHandeling.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                  ],
+                },
+                { "path": "LocationListView.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                { "path": "LocationDetailView.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                { "path": "ProfileView.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                {
+                  "kind": "group",
+                  "path": "CustomViews",
+                  "children": [
+                    { "kind": "group", "path": "UIKit Components" },
+                    {
+                      "kind": "group",
+                      "path": "Buttons",
+                      "children": [
+                        { "path": "XDismissButton.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                      ],
+                    },
+                    { "path": "LogoView.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                    { "path": "LocationPinView.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                    { "path": "LoadingView.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                    { "path": "AvatarView.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                    { "path": "DDGButton.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                    { "path": "PulsingUserDot.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                    { "path": "GlassCircleStyle.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                  ],
+                }, {
+                  "kind": "group",
+                  "path": "Cells",
+                  "children": [
+                    { "path": "LocationCell.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        { "path": "IosDevFinderApp.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+        { "path": "ContentView.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+        { "path": "Assets.xcassets", "target-membership": [ "IosDevFinder/resources" ] },
+      ],
+    }, {
       "kind": "group",
       "name": "Products",
       "children": [
@@ -39,6 +135,8 @@
         "DEVELOPMENT_TEAM": "UYBZ43XAV8",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "IosDevFinder/Info.plist",
+        "INFOPLIST_KEY_NSLocationWhenInUseUsageDescription": "We use your location to show nearby locations on the map.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
