@@ -1,0 +1,148 @@
+    //
+    //  ProfileView.swift
+    //  IosDevFinder
+    //
+    //  Created by Adham Raouf on 13/11/2026.
+    //
+
+import SwiftUI
+
+struct ProfileView: View {
+    
+    @State private var firstName: String    = "Adham"
+    @State private var lastName: String     = "Raouf"
+    @State private var companyName: String  = "BusinessMan & IOS Developer."
+    @State private var bio: String          = ""
+    
+    
+    var body: some View {
+        VStack(spacing: 15) {
+            ZStack {
+                
+                NameBackgroundView()
+                
+                HStack {
+                    ZStack{
+                        AvatarView(size: 84)
+                            .padding(.leading, 12)
+                        EditImageView()
+                    }
+                    
+                    VStack(alignment: .leading) {
+                        
+                        TextField("Frist Name", text: $firstName)
+                            .ProfileNameStyle()
+                        
+                        TextField("Last Name", text: $lastName)
+                            .ProfileNameStyle()
+                        
+                         TextField("Company Name", text: $companyName)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.75)
+          
+                    }
+                    .padding(.leading)
+                    .padding(.trailing, 16)
+                }
+                .padding()
+            }
+            
+            
+            BioHeaderView(bio: $bio)
+            
+            
+            TextEditor(text: $bio)
+                .frame(height: 100)
+                .overlay(RoundedRectangle(cornerRadius: 8)
+                    .stroke(Color.secondary, lineWidth: 1.5))
+                .padding(.horizontal, 20)
+            
+            Spacer()
+            
+            Button {
+                
+            } label: {
+                DDGButton(title: "Create Profile")
+                
+            }
+            
+        }
+        .padding(.top, 5)
+        .navigationTitle("Profile")
+        
+    }
+}
+
+#Preview {
+    NavigationStack {
+        ProfileView()
+    }
+}
+
+
+
+
+
+struct NameBackgroundView: View {
+    var body: some View {
+        Color(.secondarySystemBackground)
+            .frame(height: 140)
+            .clipShape(.rect(cornerRadius: 15))
+            .padding(.horizontal)
+    }
+}
+
+
+
+
+
+
+struct EditImageView: View {
+    var body: some View {
+        Image(systemName: "square.and.pencil")
+            .resizable()
+            .scaledToFit()
+            .frame(width: 15, height: 15)
+            .foregroundStyle(.white)
+            .offset(x:7, y: 30)
+    }
+}
+
+
+
+struct BioHeaderView: View {
+    @Binding var bio: String
+    var body: some View {
+        HStack {
+            Text("Bio:")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            
+            Text("\(100 - bio.count)")
+                .bold()
+                .font(.callout)
+                .foregroundStyle(bio.count > 100 ? .brandSecondary : .brandPrimary )
+            
+            Text("characters remain")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            
+            Spacer()
+            Button {
+                
+            } label: {
+                Label("Check Out", systemImage: "mappin.and.ellipse")
+                    .padding(.horizontal,8)
+                    .padding(.vertical, 5)
+                    .background(.brandSecondary)
+                    .clipShape(.rect(cornerRadius: 8))
+                    .foregroundStyle(.white)
+            }
+        }
+        .padding(.horizontal)
+    }
+}
+
+
+
+
