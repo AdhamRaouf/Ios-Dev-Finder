@@ -1,5 +1,5 @@
     //
-    //  MocData.swift
+    //  LocationsMocData.swift
     //  IosDevFinder
     //
     //  Created by Adham Raouf on 19/11/2026.
@@ -10,7 +10,7 @@ import SwiftUI
 
 
 
-struct MocData {
+struct LocationsMocData {
     
     static var location: CKRecord {
         let record = CKRecord(recordType: Constants.DDGLocation)

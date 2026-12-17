@@ -8,7 +8,7 @@
 import Foundation
 import CloudKit
 
-struct DDGProfile {
+struct DDGProfile: Identifiable {
     
     
     static let KFristName    = "fristName"
@@ -20,7 +20,7 @@ struct DDGProfile {
     
     
     
-    let ckRecordID   : CKRecord.ID
+    let id           : CKRecord.ID
     let fristName    : String
     let lastName     : String
     let avatar       : CKAsset!
@@ -31,7 +31,7 @@ struct DDGProfile {
     
     
     init(record: CKRecord) {
-        ckRecordID    = record.recordID
+        id            = record.recordID
         fristName     = record[DDGProfile.KFristName]       as? String ?? "N/A"
         lastName      = record[DDGProfile.KLastName]        as? String ?? "N/A"
         avatar        = record[DDGProfile.KAvatar]          as? CKAsset

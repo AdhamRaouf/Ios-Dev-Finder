@@ -1,3 +1,11 @@
+//
+//  CenteredAlertView.swift
+//  IosDevFinder
+//
+//  Created by Adham Raouf on 14/12/2026.
+//
+
+
 import SwiftUI
 
 struct CenteredAlertView: View {

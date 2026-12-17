@@ -21,6 +21,7 @@ struct ProfileView: View {
     @State private var isPreviewPresented = false
     @Namespace private var avatarNamespace
     @FocusState private var focusedField: ProfileField?
+    @State private var alertItem: AlertItem?
     
     var body: some View {
         VStack(spacing: 15) {
@@ -94,19 +95,15 @@ struct ProfileView: View {
             Spacer()
             
             Button {
-                focusedField = nil
+                createProfile()
             } label: {
                 DDGButton(title: "Create Profile")
                 
             }
+            .padding(.bottom)
             
         }
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Done") { focusedField = nil }
-            }
-        }
+        .centeredAlert(item: $alertItem)
         .contentShape(Rectangle())
         .onTapGesture { focusedField = nil }
         .padding(.top, 5)
@@ -150,6 +147,15 @@ struct ProfileView: View {
         return true
     }
 
+    
+    func createProfile() {
+        guard isValidProfile() else {
+            alertItem = AlertContext.invalidProfile
+            focusedField = nil
+            return
+        }
+        focusedField = nil
+    }
     
     
     
@@ -209,6 +215,10 @@ struct AvatarPreviewView: View {
             .onTapGesture { onClose() }
     }
 }
+
+
+
+
 struct NameBackgroundView: View {
     var body: some View {
         Color(.secondarySystemBackground)
@@ -273,5 +283,3 @@ struct BioHeaderView: View {
 enum ProfileField: Hashable {
     case firstName, lastName, company, bio
 }
-
-

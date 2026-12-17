@@ -31,10 +31,12 @@
               "kind": "group",
               "path": "Extensions",
               "children": [
+                { "path": "CenteredAlertView.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
                 { "path": "Color+Ext.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
                 { "path": "View+Ext.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
                 { "path": "CKRecord+Ext.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
                 { "path": "CKAsset+Ext.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+                { "path": "UIImage+Ext.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
               ],
             },
             { "path": "Constants.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
@@ -46,7 +48,8 @@
           "children": [
             { "path": "DDGLocation.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
             { "path": "DDGProfile.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
-            { "path": "MocData.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+            { "path": "LocationsMocData.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
+            { "path": "ProfilesMocData.swift", "target-membership": [ "IosDevFinder/compile-sources" ] },
           ],
         }, {
           "kind": "group",

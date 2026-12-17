@@ -5,4 +5,11 @@
 //  Created by Adham Raouf on 16/12/2026.
 //
 
-import Foundation
+import CloudKit
+import SwiftUI
+
+
+
+struct ProfilesMocData {
+    
+}

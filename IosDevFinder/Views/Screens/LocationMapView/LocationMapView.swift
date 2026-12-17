@@ -30,9 +30,7 @@ struct LocationMapView: View {
         .sheet(isPresented: $viewModel.isShowingOnboardView, onDismiss: viewModel.userLocationManager.start) {
             OnboardView(isShowingOnboardView: $viewModel.isShowingOnboardView)
         }
-        .alert(item: $viewModel.alertItem, content: { alertItem in
-            Alert(title: alertItem.title, message: alertItem.message, dismissButton: alertItem.dismissButton)
-        })
+        .centeredAlert(item: $viewModel.alertItem)
         .onAppear {
             if locationManager.locations.isEmpty { viewModel.getLocations(for: locationManager) }
             if !viewModel.isShowingOnboardView { viewModel.runStartupChecks() }

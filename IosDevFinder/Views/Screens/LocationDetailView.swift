@@ -85,7 +85,7 @@ struct LocationDetailView: View {
 
 #Preview {
     NavigationView{
-        LocationDetailView(location: DDGLocation(record: MocData.location))
+        LocationDetailView(location: DDGLocation(record: LocationsMocData.location))
     }
 }
 

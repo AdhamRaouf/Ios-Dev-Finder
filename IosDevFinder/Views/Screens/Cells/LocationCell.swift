@@ -52,8 +52,8 @@ struct LocationCell: View {
 
 #Preview {
     NavigationStack {
-        NavigationLink(destination: LocationDetailView(location: DDGLocation(record: MocData.location))) {
-            LocationCell(location: DDGLocation(record: MocData.location))
+        NavigationLink(destination: LocationDetailView(location: DDGLocation(record: LocationsMocData.location))) {
+            LocationCell(location: DDGLocation(record: LocationsMocData.location))
         }
     }
 }

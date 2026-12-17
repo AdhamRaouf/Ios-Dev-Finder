@@ -26,6 +26,7 @@ struct DDGLocation: Identifiable {
     static let KWebsiteURL         = "websiteURL"
     static let KPhoneNumber        = "phoneNumber"
     static let KImageName          = "imageName"
+    static let KAttendees          = "attendees"
     
     
     let id                  : CKRecord.ID
@@ -39,6 +40,7 @@ struct DDGLocation: Identifiable {
     let location            : CLLocation
     let websiteURL          : String
     let phoneNumber         : String
+    let attendees           : [DDGProfile]
     
     
     
@@ -54,6 +56,7 @@ struct DDGLocation: Identifiable {
         location            = record[DDGLocation.KLocation]           as? CLLocation ?? CLLocation(latitude: 0.0, longitude: 0.0)
         websiteURL          = record[DDGLocation.KWebsiteURL]         as? String ?? "N/A"
         phoneNumber         = record[DDGLocation.KPhoneNumber]        as? String ?? "N/A"
+        attendees           = record[DDGLocation.KAttendees]          as? [DDGProfile] ?? []
         
     }
     

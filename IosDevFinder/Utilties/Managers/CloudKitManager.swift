@@ -17,7 +17,7 @@ struct CloudKitManager {
         
         if useMockData {
             DispatchQueue.global().asyncAfter(deadline: .now() + 1.5) {
-                let locations = MocData.locations.map { DDGLocation(record: $0) }
+                let locations = LocationsMocData.locations.map { DDGLocation(record: $0) }
                 completed(.success(locations))
             }
             return
